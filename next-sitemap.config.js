@@ -1,5 +1,5 @@
 module.exports = {
-  siteUrl: process.env.SITE_URL || 'https://mhsenam.com',
+  siteUrl: process.env.SITE_URL || 'https://mhsenam.ir',
   generateRobotsTxt: true,
   sitemapSize: 7000,
   changefreq: 'weekly',

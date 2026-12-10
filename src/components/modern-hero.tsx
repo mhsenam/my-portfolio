@@ -5,7 +5,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { fetchCurrentGitHubAvatar } from "@/lib/github-profile";
-import { Mail, Github, Linkedin, Twitter, ArrowDown, Terminal } from "lucide-react";
+import { Mail, Github, Linkedin, Twitter, ArrowDown, Terminal, MapPin, FileDown } from "lucide-react";
 import Link from "next/link";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -27,8 +27,8 @@ const FLOATING_SNIPPETS = [
 ];
 
 const TECH_STACK = [
-  "next.js", "react", "typescript", "ai/ml", "tailwind",
-  "node.js", "firebase", "gsap", "python", "git",
+  "next.js", "react", "typescript", "mcp", "ai agents",
+  "tailwind", "node.js", "llm", "gsap", "git",
 ];
 
 // Lines "typed" into the hero terminal
@@ -38,16 +38,16 @@ type TermLine =
 
 const TERM_LINES: TermLine[] = [
   { type: "cmd", text: "whoami" },
-  { type: "out", html: "<span class='tok-ok font-semibold'>mohsen-amini</span> — AI specialist &amp; web developer" },
-  { type: "cmd", text: "cat skills.json | jq '.top'" },
+  { type: "out", html: "<span class='tok-ok font-semibold'>mohsen-amini</span> — Full-Stack Engineer · 8+ yrs experience" },
+  { type: "cmd", text: "cat experience.json | jq '.current'" },
   {
     type: "out",
-    html: "[<span class='tok-str'>\"AI\"</span>, <span class='tok-str'>\"Next.js\"</span>, <span class='tok-str'>\"TypeScript\"</span>, <span class='tok-str'>\"UI/UX\"</span>]",
+    html: "[<span class='tok-str'>\"Action Model\"</span>, <span class='tok-str'>\"Actionist\"</span>] — remote · Istanbul, Türkiye (UTC+3)",
   },
   { type: "cmd", text: "systemctl status mohsen.service" },
   {
     type: "out",
-    html: "<span class='tok-ok'>●</span> active <span class='tok-ok'>(running)</span> — accepting new projects",
+    html: "<span class='tok-ok'>●</span> active <span class='tok-ok'>(running)</span> — open to remote roles",
   },
 ];
 
@@ -271,14 +271,19 @@ export function ModernHero({ avatarUrl }: ModernHeroProps) {
             <p className="font-mono text-base sm:text-lg text-muted-foreground">
               <span className="tok-kw">const</span>{" "}
               <span className="tok-fn">role</span> ={" "}
-              <span className="tok-str">&quot;AI Specialist&quot;</span>{" "}
-              <span className="tok-kw">|</span>{" "}
-              <span className="tok-str">&quot;Web Developer&quot;</span>;
+              <span className="tok-str">&quot;Full-Stack Engineer&quot;</span>;
             </p>
 
             <p className="text-base sm:text-lg text-muted-foreground/90 leading-relaxed max-w-xl mx-auto lg:mx-0">
-              I build intelligent web experiences — shipping AI-powered products
-              with clean code, strong typing, and an unhealthy number of terminal tabs.
+              I build AI-powered products for the web — streaming agent
+              interfaces, MCP servers, and frontends that scale from 100k to
+              500k+ users. React, Next.js, TypeScript, strongly typed all the
+              way down.
+            </p>
+
+            <p className="font-mono text-sm text-muted-foreground inline-flex items-center gap-2 justify-center lg:justify-start">
+              <MapPin className="w-4 h-4 text-primary" />
+              Istanbul, Türkiye (UTC+3) · remote worldwide
             </p>
 
             {/* CTAs — keycap style */}
@@ -296,6 +301,15 @@ export function ModernHero({ avatarUrl }: ModernHeroProps) {
               >
                 <Mail className="w-4 h-4 text-primary" />
                 ping me
+              </Link>
+              <Link
+                href="/Mohsen-Amini-Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="keycap px-6 py-3 font-semibold text-sm inline-flex items-center gap-2"
+              >
+                <FileDown className="w-4 h-4 text-primary" />
+                Download CV
               </Link>
             </div>
 

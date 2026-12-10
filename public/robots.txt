@@ -3,7 +3,7 @@ User-agent: *
 Allow: /
 
 # Host
-Host: https://mhsenam.com
+Host: https://mhsenam.ir
 
 # Sitemaps
-Sitemap: https://mhsenam.com/sitemap.xml
+Sitemap: https://mhsenam.ir/sitemap.xml

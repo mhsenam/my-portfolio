@@ -2,33 +2,26 @@
 
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
-import Image, { type StaticImageData } from "next/image";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
-import { ExternalLink, Github, FileCode2 } from "lucide-react";
+import { Github, FileCode2, CheckCircle2, FlaskConical } from "lucide-react";
+import type { FeaturedProject } from "@/lib/portfolio-data";
 
-export interface ProjectInfo {
-  title: string;
-  image: StaticImageData;
-  description: string[];
-  link: string;
-  github?: string;
-  skills: string[];
-}
+gsap.registerPlugin(ScrollTrigger);
 
 interface ModernProjectCardProps {
-  project: ProjectInfo;
+  project: FeaturedProject;
   index: number;
 }
 
-// Turn "Pet Mate" into "pet-mate.tsx"
-function toFileName(title: string) {
-  return title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".tsx";
+// Turn "mcp-server-toolkit" into "mcp-server-toolkit.ts"
+function toFileName(repo: string) {
+  return `${repo}.ts`;
 }
 
 export function ModernProjectCard({ project, index }: ModernProjectCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
-  const imageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const card = cardRef.current;
@@ -42,7 +35,7 @@ export function ModernProjectCard({ project, index }: ModernProjectCardProps) {
         y: 0,
         opacity: 1,
         duration: 0.9,
-        delay: index * 0.12,
+        delay: (index % 3) * 0.12,
         ease: "power3.out",
         scrollTrigger: {
           trigger: card,
@@ -52,7 +45,7 @@ export function ModernProjectCard({ project, index }: ModernProjectCardProps) {
       }
     );
 
-    // Subtle 3D tilt
+    // Subtle 3D tilt (desktop pointers only — harmless on touch)
     const handleMouseMove = (e: MouseEvent) => {
       const rect = card.getBoundingClientRect();
       const x = e.clientX - rect.left;
@@ -69,13 +62,6 @@ export function ModernProjectCard({ project, index }: ModernProjectCardProps) {
         duration: 0.35,
         ease: "power2.out",
       });
-
-      gsap.to(imageRef.current, {
-        x: (centerX - x) / 30,
-        y: (centerY - y) / 30,
-        duration: 0.35,
-        ease: "power2.out",
-      });
     };
 
     const handleMouseLeave = () => {
@@ -85,7 +71,6 @@ export function ModernProjectCard({ project, index }: ModernProjectCardProps) {
         duration: 0.6,
         ease: "elastic.out(1, 0.5)",
       });
-      gsap.to(imageRef.current, { x: 0, y: 0, duration: 0.5, ease: "power2.out" });
     };
 
     card.addEventListener("mousemove", handleMouseMove);
@@ -101,77 +86,63 @@ export function ModernProjectCard({ project, index }: ModernProjectCardProps) {
     <div ref={cardRef} className="group relative h-full" style={{ perspective: 1000 }}>
       <div
         ref={innerRef}
-        className="term relative h-full transition-all duration-300 hover:shadow-2xl hover:shadow-black/40 group-hover:border-primary/40"
+        className="term relative flex h-full flex-col transition-all duration-300 hover:shadow-2xl hover:shadow-black/40 group-hover:border-primary/40"
         style={{ transformStyle: "preserve-3d" }}
       >
         {/* Editor tab bar */}
         <div className="term-bar justify-between">
-          <span className="flex items-center gap-2 px-2.5 py-1 -my-1 rounded-t-md bg-background/60 border border-b-0 border-border text-foreground/90">
-            <FileCode2 className="w-3.5 h-3.5 text-primary" />
-            {toFileName(project.title)}
-            <span className="text-muted-foreground/50 ml-1">●</span>
+          <span className="flex min-w-0 items-center gap-2 rounded-t-md border border-b-0 border-border bg-background/60 px-2.5 py-1 -my-1 text-foreground/90">
+            <FileCode2 className="h-3.5 w-3.5 shrink-0 text-primary" />
+            <span className="truncate">{toFileName(project.repo)}</span>
+            <span className="ml-1 text-muted-foreground/50">●</span>
           </span>
-          <span className="hidden sm:inline text-muted-foreground/50">UTF-8</span>
+          <span className="hidden shrink-0 items-center gap-1 text-muted-foreground/70 sm:inline-flex">
+            <CheckCircle2 className="h-3.5 w-3.5 text-primary" />
+            {project.badge}
+          </span>
         </div>
 
-        {/* Image "preview pane" with parallax */}
-        <div ref={imageRef} className="relative h-44 overflow-hidden border-b border-border">
-          <div className="absolute inset-0 z-10 bg-gradient-to-t from-card/90 via-transparent to-transparent" />
-          <Image
-            src={project.image}
-            alt={`${project.title} screenshot`}
-            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-            fill
-            className="object-cover transition-transform duration-700 group-hover:scale-105"
-          />
-          {/* Overlay with links */}
-          <div className="absolute inset-0 z-20 flex items-center justify-center gap-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/50 backdrop-blur-[2px]">
-            <Link
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Visit ${project.title}`}
-              className="keycap px-4 py-2.5 text-xs font-semibold inline-flex items-center gap-2 bg-primary text-primary-foreground border-primary/60"
-            >
-              <ExternalLink className="w-4 h-4" />
-              npm run demo
-            </Link>
-            {project.github && (
-              <Link
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${project.title} on GitHub`}
-                className="keycap w-10 h-10 flex items-center justify-center text-foreground"
-              >
-                <Github className="w-4 h-4" />
-              </Link>
-            )}
-          </div>
-        </div>
-
-        {/* Content — code style */}
-        <div className="p-5 font-mono">
-          <h3 className="text-lg font-bold mb-2 group-hover:text-primary transition-colors duration-300">
+        {/* Content */}
+        <div className="flex flex-1 flex-col p-5 font-mono">
+          <h3 className="mb-1 text-lg font-bold transition-colors duration-300 group-hover:text-primary">
             <span className="tok-kw">export</span>{" "}
-            <span className="text-foreground">{project.title.replace(/\s+/g, "")}</span>
+            <span className="text-foreground">{project.title}</span>
           </h3>
+          <p className="mb-3 font-mono text-xs text-primary/90">{project.tagline}</p>
 
-          <p className="text-muted-foreground text-[13px] mb-4 line-clamp-2 leading-relaxed font-sans">
-            {project.description[0]}
+          <p className="mb-5 flex-1 font-sans text-[13px] leading-relaxed text-muted-foreground">
+            {project.description}
+          </p>
+
+          {/* Test count */}
+          <p className="mb-4 inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
+            <FlaskConical className="h-3.5 w-3.5 text-primary" />
+            {project.tests}
           </p>
 
           {/* Skills as imports */}
-          <div className="flex flex-wrap gap-1.5">
+          <div className="mb-5 flex flex-wrap gap-1.5">
             {project.skills.map((skill) => (
               <span
                 key={skill}
-                className="px-2 py-0.5 text-[11px] rounded border border-border bg-secondary/60 text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors duration-300"
+                className="rounded border border-border bg-secondary/60 px-2 py-0.5 text-[11px] text-muted-foreground transition-colors duration-300 hover:border-primary/40 hover:text-primary"
               >
                 {skill}
               </span>
             ))}
           </div>
+
+          {/* GitHub link */}
+          <Link
+            href={`https://github.com/mhsenam/${project.repo}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${project.title} on GitHub`}
+            className="keycap inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold hover:text-primary"
+          >
+            <Github className="h-4 w-4" />
+            mhsenam/{project.repo}
+          </Link>
         </div>
       </div>
     </div>

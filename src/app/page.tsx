@@ -1,18 +1,15 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import { ModernHero } from "@/components/modern-hero";
-import { ModernProjectCard, ProjectInfo } from "@/components/modern-project-card";
+import { ModernProjectCard } from "@/components/modern-project-card";
+import { ExperienceTimeline } from "@/components/experience-timeline";
 import { LazyContactPopover } from "@/components/lazy-contact-popover";
-import { GitHubRepos } from "@/components/github-repos";
-import { Mail, ArrowUpRight, Braces, Cpu, GitBranch, Coffee, Bug, Zap } from "lucide-react";
+import { Mail, ArrowUpRight, FileDown, MapPin, Briefcase, Users, Plug, Server, FlaskConical, FolderGit2 } from "lucide-react";
 import Link from "next/link";
-import { getProfilePhoto, GITHUB_USERNAME } from "@/lib/github-profile";
-import petmateImg from "@/assets/petmate.webp";
-import meetifyImg from "@/assets/meetify.webp";
-import ylImg from "@/assets/yl.webp";
+import { getProfilePhoto } from "@/lib/github-profile";
+import { FEATURED_PROJECTS, STATS } from "@/lib/portfolio-data";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "https://mhsenam.com/" },
+  alternates: { canonical: "https://mhsenam.ir/" },
 };
 
 // Make component async
@@ -20,41 +17,7 @@ export default async function Home() {
   // Fetch profile photo
   const avatarUrl = await getProfilePhoto();
 
-  // Project data
-  const projects: ProjectInfo[] = [
-    {
-      title: "Pet Mate",
-      image: petmateImg,
-      description: ["Pet Mate is a platform for pet owners to find and connect with other pet lovers in their area."],
-      link: "http://petmate.ir/",
-      github: "https://github.com/mhsenam",
-      skills: ["React", "Next.js", "TypeScript", "Firebase", "TailwindCSS"],
-    },
-    {
-      title: "Meetify",
-      image: meetifyImg,
-      description: ["Meetify is a platform for creating and joining events with friends and communities."],
-      link: "https://meetify.mhsenam.ir/",
-      github: "https://github.com/mhsenam",
-      skills: ["React", "Next.js", "TypeScript", "Firebase", "TailwindCSS"],
-    },
-    {
-      title: "YouTube Downloader",
-      image: ylImg,
-      description: ["A powerful tool for downloading YouTube videos in multiple formats and qualities."],
-      link: "https://dl.mhsenam.ir",
-      skills: ["HTML", "CSS", "JavaScript"],
-    },
-  ];
-
-  const stats = [
-    { icon: Braces, label: "languages_spoken", value: "TS > JS > PY" },
-    { icon: Cpu, label: "ai_models_bothered", value: "countless" },
-    { icon: GitBranch, label: "branch_strategy", value: "yolo → main" },
-    { icon: Coffee, label: "coffee_per_deploy", value: "2.5 cups" },
-    { icon: Bug, label: "bugs_created", value: "features" },
-    { icon: Zap, label: "uptime_motivation", value: "99.9%" },
-  ];
+  const statIcons = [Briefcase, Users, Plug, Server, FlaskConical, FolderGit2];
 
   return (
     <>
@@ -62,7 +25,7 @@ export default async function Home() {
       <ModernHero avatarUrl={avatarUrl} />
 
       {/* About Section */}
-      <section className="relative py-28 px-4">
+      <section id="about" className="relative scroll-mt-24 py-28 px-4">
         <div className="container mx-auto max-w-6xl">
           <div className="grid md:grid-cols-2 gap-14 items-center">
             <div className="space-y-6">
@@ -73,34 +36,43 @@ export default async function Home() {
               </h2>
               <div className="pl-4 md:pl-6 border-l-2 border-border space-y-4">
                 <p className="text-lg text-muted-foreground leading-relaxed">
-                  I&apos;m Mohsen Amini, a developer who lives at the intersection of AI and
-                  the modern web. I turn ambitious ideas into shipped products — the kind
-                  that make you go &quot;wait, how does that work?&quot; and then read the source.
+                  I&apos;m Mohsen Amini, a Full-Stack Engineer from Istanbul
+                  with <span className="text-foreground font-semibold">8+ years of experience</span> building
+                  for the web. I currently build AI-powered products at{" "}
+                  <span className="text-foreground font-semibold">Action Model</span> and{" "}
+                  <span className="text-foreground font-semibold">Actionist</span> — streaming
+                  chat and agent-run interfaces, MCP server catalogs, and
+                  connection flows for 80+ integrations — for a platform that
+                  grew from 100k to 500k+ users.
                 </p>
                 <p className="text-lg text-muted-foreground leading-relaxed">
-                  Strong opinions about clean code, strongly-typed everything, and
-                  meticulous attention to detail. Weak opinions about tabs vs spaces
-                  (it&apos;s spaces, obviously).
+                  Before that, I led frontend at{" "}
+                  <span className="text-foreground font-semibold">casavi GmbH</span> in
+                  Germany and built responsive products at{" "}
+                  <span className="text-foreground font-semibold">each::labs</span> in
+                  Istanbul. My degree is in Computer Science from Istanbul
+                  Technical University. I care about clean code, strong typing,
+                  performance, and interfaces that feel fast.
                 </p>
               </div>
               <p className="text-3xl md:text-4xl font-bold font-mono">{"}"}</p>
 
-              {/* Stats grid */}
+              {/* Stats grid — real numbers, not jokes */}
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 font-mono">
-                {stats.map((s) => {
-                  const Icon = s.icon;
+                {STATS.map((s, i) => {
+                  const Icon = statIcons[i % statIcons.length];
                   return (
                     <div key={s.label} className="rounded-lg border border-border bg-card p-3.5 hover:border-primary/40 transition-colors duration-300">
                       <Icon className="w-4 h-4 text-primary mb-2" />
-                      <p className="text-[10px] text-muted-foreground/70 truncate">{s.label}</p>
                       <p className="text-sm font-semibold truncate">{s.value}</p>
+                      <p className="text-[10px] text-muted-foreground/70 truncate">{s.label}</p>
                     </div>
                   );
                 })}
               </div>
             </div>
 
-            {/* Code window */}
+            {/* Code window — real facts */}
             <div className="term">
               {/* Title bar */}
               <div className="term-bar">
@@ -113,21 +85,42 @@ export default async function Home() {
                 <p><span className="text-muted-foreground/40 select-none mr-4">1</span><span className="tok-comment">{"/** The human behind the commits */"}</span></p>
                 <p><span className="text-muted-foreground/40 select-none mr-4">2</span><span className="tok-kw">const</span> <span className="tok-fn">developer</span> = {"{"}</p>
                 <p><span className="text-muted-foreground/40 select-none mr-4">3</span><span className="pl-4"><span className="tok-var">name</span>: <span className="tok-str">&quot;Mohsen Amini&quot;</span>,</span></p>
-                <p><span className="text-muted-foreground/40 select-none mr-4">4</span><span className="pl-4"><span className="tok-var">skills</span>: [<span className="tok-str">&quot;AI&quot;</span>, <span className="tok-str">&quot;Web Dev&quot;</span>, <span className="tok-str">&quot;UI/UX&quot;</span>],</span></p>
-                <p><span className="text-muted-foreground/40 select-none mr-4">5</span><span className="pl-4"><span className="tok-var">passion</span>: <span className="tok-num">Infinity</span>,</span></p>
-                <p><span className="text-muted-foreground/40 select-none mr-4">6</span><span className="pl-4"><span className="tok-var">coffee</span>: <span className="tok-ok">true</span>,</span></p>
-                <p><span className="text-muted-foreground/40 select-none mr-4">7</span><span className="pl-4"><span className="tok-var">bugs</span>: <span className="tok-comment">{"undefined /* trust me */"}</span>,</span></p>
-                <p><span className="text-muted-foreground/40 select-none mr-4">8</span>{"}"} <span className="tok-kw">as const</span>;</p>
-                <p><span className="text-muted-foreground/40 select-none mr-4">9</span></p>
-                <p><span className="text-muted-foreground/40 select-none mr-4">10</span><span className="tok-kw">export default</span> <span className="tok-fn">developer</span>; <span className="inline-block w-2 h-4 bg-primary/70 animate-blink align-middle" /></p>
+                <p><span className="text-muted-foreground/40 select-none mr-4">4</span><span className="pl-4"><span className="tok-var">role</span>: <span className="tok-str">&quot;Full-Stack Engineer&quot;</span>,</span></p>
+                <p><span className="text-muted-foreground/40 select-none mr-4">5</span><span className="pl-4"><span className="tok-var">experience</span>: <span className="tok-str">&quot;8+ years&quot;</span>,</span></p>
+                <p><span className="text-muted-foreground/40 select-none mr-4">6</span><span className="pl-4"><span className="tok-var">location</span>: <span className="tok-str">&quot;Istanbul, Türkiye (UTC+3)&quot;</span>,</span></p>
+                <p><span className="text-muted-foreground/40 select-none mr-4">7</span><span className="pl-4"><span className="tok-var">current</span>: [<span className="tok-str">&quot;Action Model&quot;</span>, <span className="tok-str">&quot;Actionist&quot;</span>],</span></p>
+                <p><span className="text-muted-foreground/40 select-none mr-4">8</span><span className="pl-4"><span className="tok-var">focus</span>: [<span className="tok-str">&quot;AI products&quot;</span>, <span className="tok-str">&quot;React&quot;</span>, <span className="tok-str">&quot;Next.js&quot;</span>, <span className="tok-str">&quot;TypeScript&quot;</span>, <span className="tok-str">&quot;MCP&quot;</span>],</span></p>
+                <p><span className="text-muted-foreground/40 select-none mr-4">9</span><span className="pl-4"><span className="tok-var">education</span>: <span className="tok-str">&quot;BSc Computer Science — ITU&quot;</span>,</span></p>
+                <p><span className="text-muted-foreground/40 select-none mr-4">10</span><span className="pl-4"><span className="tok-var">openToWork</span>: <span className="tok-ok">true</span>,</span></p>
+                <p><span className="text-muted-foreground/40 select-none mr-4">11</span>{"}"} <span className="tok-kw">as const</span>;</p>
+                <p><span className="text-muted-foreground/40 select-none mr-4">12</span></p>
+                <p><span className="text-muted-foreground/40 select-none mr-4">13</span><span className="tok-kw">export default</span> <span className="tok-fn">developer</span>; <span className="inline-block w-2 h-4 bg-primary/70 animate-blink align-middle" /></p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
+      {/* Experience Section */}
+      <section id="experience" className="relative scroll-mt-24 py-28 px-4">
+        <div className="container mx-auto max-w-4xl">
+          <div className="text-center mb-14">
+            <span className="eyebrow mb-4">experience</span>
+            <h2 className="text-3xl md:text-5xl font-bold font-mono tracking-tight mb-4 mt-4">
+              cat <span className="text-primary">~/experience.md</span>
+            </h2>
+            <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
+              Eight years of shipping, from Istanbul startups to AI products
+              used by half a million people.
+            </p>
+          </div>
+
+          <ExperienceTimeline />
+        </div>
+      </section>
+
       {/* Projects Section */}
-      <section id="projects" className="relative py-28 px-4">
+      <section id="projects" className="relative scroll-mt-24 py-28 px-4">
         <div className="container mx-auto max-w-7xl">
           <div className="text-center mb-14">
             <span className="eyebrow mb-4">featured builds</span>
@@ -135,14 +128,14 @@ export default async function Home() {
               ls <span className="text-primary">~/projects</span>
             </h2>
             <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
-              Things I&apos;ve shipped. AI, web apps, and creative problem-solving —
-              all compiled with zero warnings (mostly).
+              Seven open-source builds — AI agents, MCP servers, RAG, and
+              voice. 104/104 tests passing, CI green on all six AI repos.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {projects.map((project, i) => (
-              <ModernProjectCard key={i} project={project} index={i} />
+            {FEATURED_PROJECTS.map((project, i) => (
+              <ModernProjectCard key={project.repo} project={project} index={i} />
             ))}
           </div>
 
@@ -160,25 +153,8 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* GitHub Repos Section */}
-      <section className="relative py-28 px-4">
-        <div className="container mx-auto max-w-7xl">
-          <div className="text-center mb-14">
-            <span className="eyebrow mb-4">open source</span>
-            <h2 className="text-3xl md:text-5xl font-bold font-mono tracking-tight mt-4">
-              git log <span className="text-primary">--recent</span>
-            </h2>
-          </div>
-          {/* Streams in after the rest of the page: the GitHub API round-trip
-              no longer blocks the HTML from being sent. */}
-          <Suspense fallback={<ReposSkeleton />}>
-            <GitHubRepos username={GITHUB_USERNAME} />
-          </Suspense>
-        </div>
-      </section>
-
       {/* Contact Section */}
-      <section className="relative py-28 px-4 overflow-hidden">
+      <section id="contact" className="relative scroll-mt-24 py-28 px-4 overflow-hidden">
         <div className="container mx-auto max-w-3xl relative z-10">
           <div className="term">
             <div className="term-bar">
@@ -200,6 +176,10 @@ export default async function Home() {
                 Got a project in mind? An idea that needs a keyboard warrior?
                 My inbox compiles without errors.
               </p>
+              <p className="font-mono text-sm text-muted-foreground inline-flex items-center gap-2 justify-center">
+                <MapPin className="w-4 h-4 text-primary" />
+                Istanbul, Türkiye (UTC+3) — remote worldwide
+              </p>
 
               <div className="flex flex-col sm:flex-row gap-3 justify-center items-center pt-1">
                 <Link
@@ -209,6 +189,16 @@ export default async function Home() {
                   <Mail className="w-4 h-4" />
                   sendmail mohsen
                   <ArrowUpRight className="w-4 h-4 group-hover:translate-x-1 group-hover:translate-y-[-2px] transition-transform duration-300" />
+                </Link>
+
+                <Link
+                  href="/Mohsen-Amini-Resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="keycap px-6 py-3.5 font-mono font-semibold text-sm inline-flex items-center gap-2"
+                >
+                  <FileDown className="w-4 h-4 text-primary" />
+                  Download CV
                 </Link>
 
                 <LazyContactPopover />
@@ -257,7 +247,7 @@ export default async function Home() {
                 <span className="tok-ok hidden md:inline">✓ no errors</span>
               </div>
               <div className="flex items-center gap-3 text-muted-foreground">
-                <span className="hidden sm:inline"><GitBranch className="w-3 h-3 inline mr-1" />main</span>
+                <span className="hidden sm:inline">master</span>
                 <span>© {new Date().getFullYear()} mhsenam</span>
                 <span className="hidden md:inline">utf-8</span>
                 <span className="tok-fn">100%</span>
@@ -270,24 +260,5 @@ export default async function Home() {
         </div>
       </footer>
     </>
-  );
-}
-
-/** Placeholder streamed while the GitHub API round-trip resolves. */
-function ReposSkeleton() {
-  return (
-    <div className="grid gap-5 md:grid-cols-3" aria-hidden="true">
-      {[0, 1, 2].map((i) => (
-        <div key={i} className="term p-5">
-          <div className="h-4 w-2/3 rounded bg-muted animate-pulse" />
-          <div className="mt-3 h-3 w-full rounded bg-muted/60 animate-pulse" />
-          <div className="mt-2 h-3 w-5/6 rounded bg-muted/60 animate-pulse" />
-          <div className="mt-5 flex gap-2">
-            <div className="h-5 w-16 rounded-full bg-muted/60 animate-pulse" />
-            <div className="h-5 w-12 rounded-full bg-muted/60 animate-pulse" />
-          </div>
-        </div>
-      ))}
-    </div>
   );
 }

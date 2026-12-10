@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import dynamic from "next/dynamic";
-import { useRouter } from "next/navigation";
+import { FileDown } from "lucide-react";
 import { ModeToggle } from "./theme-toggle";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,98 +13,78 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Menu } from "lucide-react";
-import { useLazyAuthState } from "@/hooks/use-lazy-auth";
 
-/**
- * Firebase (auth + firestore), sonner and date-fns live behind dynamic imports
- * so anonymous visitors never download them: the bell chunk loads only for
- * signed-in users, and signing out imports firebase/auth on demand.
- */
-const NotificationsBell = dynamic(
-  () => import("./navbar-notifications").then((m) => m.NotificationsBell),
-  { ssr: false }
-);
+const ANCHOR_LINKS = [
+  { href: "#about", label: "About" },
+  { href: "#experience", label: "Experience" },
+  { href: "#projects", label: "Projects" },
+  { href: "#contact", label: "Contact" },
+] as const;
 
 export function Navbar() {
-  const [user] = useLazyAuthState();
-  const router = useRouter();
-
-  const handleLogout = async () => {
-    const [{ auth }, { signOut }] = await Promise.all([
-      import("@/lib/firebaseConfig"),
-      import("firebase/auth"),
-    ]);
-    await signOut(auth);
-    router.push("/");
-  };
-
   const linkClasses =
     "text-sm font-medium text-muted-foreground transition-colors hover:text-primary";
   const mobileLinkClasses = "text-base font-medium cursor-pointer w-full text-left";
 
+  const coffeeButton = (
+    <Link
+      href="http://coff.ee/mhsenam"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <Button
+        variant="default"
+        size="sm"
+        className="cursor-pointer bg-yellow-400 hover:bg-yellow-300 text-black font-semibold flex items-center gap-1 relative overflow-hidden shadow transition-shadow duration-300 group hover:shadow-2xl hover:shadow-yellow-400/80"
+      >
+        <span role="img" aria-label="coffee">
+          ☕
+        </span>{" "}
+        Buy me a coffee
+        <span className="absolute left-[-75%] top-0 h-full w-1/2 bg-white/40 opacity-0 group-hover:opacity-100 group-hover:animate-shine pointer-events-none rounded-full" />
+        <style jsx global>{`
+          @keyframes shine {
+            0% {
+              left: -75%;
+              opacity: 0;
+            }
+            20% {
+              opacity: 0.5;
+            }
+            60% {
+              left: 120%;
+              opacity: 0.5;
+            }
+            100% {
+              left: 120%;
+              opacity: 0;
+            }
+          }
+          .group:hover .group-hover\\:animate-shine {
+            animation: shine 1s linear;
+          }
+        `}</style>
+      </Button>
+    </Link>
+  );
+
   const navLinks = (
     <>
+      {ANCHOR_LINKS.map((link) => (
+        <Link key={link.href} href={link.href} className={linkClasses}>
+          {link.label}
+        </Link>
+      ))}
       <Link
-        href="http://coff.ee/mhsenam"
+        href="/Mohsen-Amini-Resume.pdf"
         target="_blank"
         rel="noopener noreferrer"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-primary transition-colors hover:text-primary/80"
       >
-        <Button
-          variant="default"
-          size="sm"
-          className="cursor-pointer bg-yellow-400 hover:bg-yellow-300 text-black font-semibold mr-2 flex items-center gap-1 relative overflow-hidden shadow transition-shadow duration-300 group hover:shadow-2xl hover:shadow-yellow-400/80"
-          style={{ position: "relative" }}
-        >
-          <span role="img" aria-label="coffee">
-            ☕
-          </span>{" "}
-          Buy me a coffee
-          <span className="absolute left-[-75%] top-0 h-full w-1/2 bg-white/40 opacity-0 group-hover:opacity-100 group-hover:animate-shine pointer-events-none rounded-full" />
-          <style jsx global>{`
-            @keyframes shine {
-              0% {
-                left: -75%;
-                opacity: 0;
-              }
-              20% {
-                opacity: 0.5;
-              }
-              60% {
-                left: 120%;
-                opacity: 0.5;
-              }
-              100% {
-                left: 120%;
-                opacity: 0;
-              }
-            }
-            .group:hover .group-hover\\:animate-shine {
-              animation: shine 1s linear;
-            }
-          `}</style>
-        </Button>
+        <FileDown className="h-4 w-4" />
+        Download CV
       </Link>
-      <Link href="/articles" className={linkClasses}>
-        My Articles
-      </Link>
-      <Link href="/fan-hub" className={linkClasses}>
-        Fan Hub
-      </Link>
-      {user && (
-        <>
-          <Link href="/profile" className={linkClasses}>
-            Profile
-          </Link>
-          <Button
-            variant="ghost"
-            size="sm"
-            className={`${linkClasses} px-0`}
-            onClick={handleLogout}
-          >
-            Log Out
-          </Button>
-        </>
-      )}
+      <span className="hidden lg:block">{coffeeButton}</span>
     </>
   );
 
@@ -128,13 +107,11 @@ export function Navbar() {
         {/* Desktop Navigation (Hidden on smaller screens) */}
         <div className="hidden md:flex items-center space-x-6">
           {navLinks}
-          {user && <NotificationsBell user={user} />}
           <ModeToggle />
         </div>
 
         {/* Mobile Navigation (Visible on smaller screens) using DropdownMenu */}
         <div className="md:hidden flex items-center space-x-2">
-          {user && <NotificationsBell user={user} />}
           <ModeToggle />
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -148,6 +125,18 @@ export function Navbar() {
                 Navigation
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
+              {ANCHOR_LINKS.map((link) => (
+                <DropdownMenuItem key={link.href} asChild className={mobileLinkClasses}>
+                  <Link href={link.href}>{link.label}</Link>
+                </DropdownMenuItem>
+              ))}
+              <DropdownMenuItem asChild className={mobileLinkClasses}>
+                <Link href="/Mohsen-Amini-Resume.pdf" target="_blank" rel="noopener noreferrer">
+                  <span className="flex items-center gap-1.5">
+                    <FileDown className="h-4 w-4" /> Download CV
+                  </span>
+                </Link>
+              </DropdownMenuItem>
               <DropdownMenuItem asChild className={mobileLinkClasses}>
                 <Link
                   href="https://www.buymeacoffee.com/mhsenam"
@@ -159,26 +148,6 @@ export function Navbar() {
                   </span>
                 </Link>
               </DropdownMenuItem>
-              <DropdownMenuItem asChild className={mobileLinkClasses}>
-                <Link href="/articles">My Articles</Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild className={mobileLinkClasses}>
-                <Link href="/fan-hub">Fan Hub</Link>
-              </DropdownMenuItem>
-              {user && (
-                <>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem asChild className={mobileLinkClasses}>
-                    <Link href="/profile">Profile</Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
-                    onClick={handleLogout}
-                    className={mobileLinkClasses}
-                  >
-                    Log Out
-                  </DropdownMenuItem>
-                </>
-              )}
             </DropdownMenuContent>
           </DropdownMenu>
         </div>

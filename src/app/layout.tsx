@@ -22,56 +22,59 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://mhsenam.com"),
+  metadataBase: new URL("https://mhsenam.ir"),
   title: {
-    default: "Mohsen Amini - AI Specialist & Web Developer | mhsenam",
+    default: "Mohsen Amini — Full-Stack Engineer | mhsenam",
     template: "%s | Mohsen Amini",
   },
   description:
-    "Official portfolio of Mohsen Amini (mhsenam): AI Specialist, Web Developer, and innovator. Explore projects, articles, and contact info. Expert in Next.js, React, and AI integration.",
+    "Portfolio of Mohsen Amini, Full-Stack Engineer with 8+ years of experience building AI-powered products with React, Next.js, and TypeScript. Based in Istanbul, working remotely worldwide.",
   keywords: [
     "Mohsen Amini",
     "mhsenam",
-    "AI Specialist",
-    "Web Developer",
+    "Full-Stack Engineer",
+    "Full Stack Engineer",
     "Next.js",
     "React",
+    "TypeScript",
     "Portfolio",
     "Artificial Intelligence",
+    "AI Products",
+    "MCP",
+    "LLM",
+    "RAG",
     "Frontend Engineer",
     "Software Engineer",
-    "Iranian Developer",
+    "Remote Developer",
     "Open Source",
     "JavaScript",
-    "TypeScript",
-    "Tech Blog",
     "Personal Website",
   ],
   openGraph: {
-    title: "Mohsen Amini - AI Specialist & Web Developer | mhsenam",
+    title: "Mohsen Amini — Full-Stack Engineer | mhsenam",
     description:
-      "Official portfolio of Mohsen Amini (mhsenam): AI Specialist, Web Developer, and innovator. Explore projects, articles, and contact info.",
-    url: "https://mhsenam.com/",
+      "Full-Stack Engineer with 8+ years of experience building AI-powered products with React, Next.js, and TypeScript. Based in Istanbul, working remotely worldwide.",
+    url: "https://mhsenam.ir/",
     siteName: "Mohsen Amini Portfolio",
     images: [
       {
-        url: "/fan-hub-banner.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Mohsen Amini Portfolio Banner",
+        url: "/profile-photo.png",
+        width: 512,
+        height: 512,
+        alt: "Mohsen Amini",
       },
     ],
     locale: "en_US",
     type: "website",
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Mohsen Amini - AI Specialist & Web Developer | mhsenam",
+    card: "summary",
+    title: "Mohsen Amini — Full-Stack Engineer | mhsenam",
     description:
-      "Official portfolio of Mohsen Amini (mhsenam): AI Specialist, Web Developer, and innovator.",
+      "Full-Stack Engineer with 8+ years of experience building AI-powered products with React, Next.js, and TypeScript.",
     site: "@mhsenam",
     creator: "@mhsenam",
-    images: ["/fan-hub-banner.jpg"],
+    images: ["/profile-photo.png"],
   },
   icons: {
     icon: "/favicon.ico",
@@ -107,8 +110,6 @@ export default function RootLayout({
             (They used to live in next/head, whose contents never made it into
             the App Router HTML output — the JSON-LD was silently missing.) */}
         <link rel="preconnect" href="https://avatars.githubusercontent.com" />
-        <link rel="preconnect" href="https://firestore.googleapis.com" />
-        <link rel="preconnect" href="https://identitytoolkit.googleapis.com" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -117,16 +118,16 @@ export default function RootLayout({
               "@type": "Person",
               name: "Mohsen Amini",
               alternateName: "mhsenam",
-              url: "https://mhsenam.com/",
-              image: "https://mhsenam.com/fan-hub-banner.jpg",
+              url: "https://mhsenam.ir/",
+              image: "https://mhsenam.ir/profile-photo.png",
               sameAs: [
                 "https://github.com/mhsenam",
                 "https://www.linkedin.com/in/mhsenam/",
                 "https://x.com/Mhsenam",
               ],
-              jobTitle: "AI Specialist & Web Developer",
+              jobTitle: "Full-Stack Engineer",
               description:
-                "Official portfolio of Mohsen Amini (mhsenam): AI Specialist, Web Developer, and innovator.",
+                "Full-Stack Engineer with 8+ years of experience building AI-powered products with React, Next.js, and TypeScript.",
             }),
           }}
         />
@@ -136,13 +137,8 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebSite",
-              url: "https://mhsenam.com/",
+              url: "https://mhsenam.ir/",
               name: "Mohsen Amini Portfolio",
-              potentialAction: {
-                "@type": "SearchAction",
-                target: "https://mhsenam.com/?q={search_term_string}",
-                "query-input": "required name=search_term_string",
-              },
             }),
           }}
         />
